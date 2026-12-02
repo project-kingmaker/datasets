@@ -26,7 +26,7 @@ Every dataset in this collection was engineered to eliminate manual data-labelin
 | Dataset | Domain & Modality | Scale & Contents | Embeddings / Format | Creation Engine | Downstream Models & Tools |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [**`itslenoid/comic-illustration-dataset`**](https://huggingface.co/datasets/itslenoid/comic-illustration-dataset) | **Text-to-Image / LoRA**<br>Monochrome Ink Art | **86** illustrations + paired `[TRIGGER]` captions | ImageFolder (`metadata.jsonl` + `captions/*.txt` + JPEGs) | [**`imaginator`**](https://github.com/project-kingmaker/imaginator)<br>*(Apple Silicon MLX VLM)* | [**`flux2-klein-4b-comic`**](https://github.com/project-kingmaker/flux2-klein-4b-comic)<br>([HF LoRA & Fused Suite](https://huggingface.co/itslenoid/flux2-klein-4b-comic-lora)) |
-| [**`itslenoid/jazz-lowfi`**](https://huggingface.co/datasets/itslenoid/jazz-lowfi) | **Text-to-Audio / MIR**<br>Lo-Fi Jazz Instrumentals | **120** studio tracks (24 keys × 5 sub-genres) | AudioFolder (`metadata.jsonl` + 48 kHz stereo MP3s) | [**`synthetic-conductor`**](https://github.com/delta-orchid/synthetic-conductor)<br>*(Time Circle + LivePilot + Ableton 12)* | Text-to-audio, MIR & music generation |
+| [**`itslenoid/jazz-lofi`**](https://huggingface.co/datasets/itslenoid/jazz-lofi) | **Text-to-Audio / MIR**<br>Lo-Fi Jazz Instrumentals | **120** studio tracks (24 keys × 5 sub-genres) | AudioFolder (`metadata.jsonl` + 48 kHz stereo MP3s) | [**`synthetic-conductor`**](https://github.com/delta-orchid/synthetic-conductor)<br>*(Time Circle + LivePilot + Ableton 12)* | Text-to-audio, MIR & music generation |
 | [**`itslenoid/comparative-mythology`**](https://huggingface.co/datasets/itslenoid/comparative-mythology) | **Knowledge Graph / RAG**<br>Comparative Mythology | **78** pantheons, **1,173** deities, **1,166** myth collections | **1,024-dim** `qwen3-embedding:0.6b` (`float32`), Parquet | [**`syncretica`**](https://github.com/project-cinderblock/syncretica)<br>*(Rails 8.1 + `pgvector`)* | [**`llm-goalie`**](https://github.com/project-kingmaker/llm-goalie)<br>*(Sweeps, Eval & RAG)* |
 | [**`itslenoid/political-geography`**](https://huggingface.co/datasets/itslenoid/political-geography) | **Knowledge Graph / RAG**<br>Political Geography | **7** continents, **195** countries, **1,622** cities (**2,866** tags) | **1,024-dim** `qwen3-embedding:0.6b` (`float32`), Parquet | [**`statesman`**](https://github.com/project-cinderblock/statesman)<br>*(Rails 8.1 + `pgvector`)* | [**`llm-goalie`**](https://github.com/project-kingmaker/llm-goalie)<br>*(Sweeps, Eval & RAG)* |
 | [**`itslenoid/stellar-cartography`**](https://huggingface.co/datasets/itslenoid/stellar-cartography) | **Knowledge Graph / RAG**<br>Astrophysics | **28** cosmic structures, **109** star systems, **877** celestial bodies | **1,024-dim** `qwen3-embedding:0.6b` (`float32`), Parquet | [**`astronomer`**](https://github.com/project-cinderblock/astronomer)<br>*(Rails 8.1 + `pgvector`)* | [**`llm-goalie`**](https://github.com/project-kingmaker/llm-goalie)<br>*(Sweeps, Eval & RAG)* |
@@ -55,7 +55,7 @@ flowchart LR
 
     subgraph HF ["Hugging Face Hub (itslenoid/datasets)"]
         DS_COMIC["comic-illustration-dataset<br/>86 Images + Captions"]
-        DS_JAZZ["jazz-lowfi<br/>120 Tracks + Captions"]
+        DS_JAZZ["jazz-lofi<br/>120 Tracks + Captions"]
         DS_MYTH["comparative-mythology<br/>Parquet + 1024-dim Vectors"]
         DS_GEO["political-geography<br/>Parquet + 1024-dim Vectors"]
         DS_STAR["stellar-cartography<br/>Parquet + 1024-dim Vectors"]
@@ -104,7 +104,7 @@ Training with this dataset powers the [**`project-kingmaker/flux2-klein-4b-comic
 
 ## 🎷 Audio & Music Datasets
 
-### [`itslenoid/jazz-lowfi`](https://huggingface.co/datasets/itslenoid/jazz-lowfi)
+### [`itslenoid/jazz-lofi`](https://huggingface.co/datasets/itslenoid/jazz-lofi)
 
 A theory-first collection of **120 studio-rendered lo-fi jazz instrumentals** (**48 kHz, stereo, 320 kbps MP3**) spanning all **12 major and 12 minor keys** across **5 sub-genres** (*Rainy Rhodes Chill*, *Midnight Study Beats*, *Noir Minor Lo-Fi*, *Neo-Soul & Jazz Hop*, and *Reharmonized Tape Loops*).
 
@@ -173,7 +173,7 @@ sample["image"].show()
 ```python
 from datasets import load_dataset
 
-jazz = load_dataset("itslenoid/jazz-lowfi", split="train")
+jazz = load_dataset("itslenoid/jazz-lofi", split="train")
 track = jazz[0]
 
 print(f"{track['key']} {track['mode']} @ {track['bpm']} BPM — {track['caption']}")
@@ -216,7 +216,7 @@ for idx in top_k:
 - [**`astronomer`**](https://github.com/project-cinderblock/astronomer) — Astrophysics & stellar cartography laboratory (generated `stellar-cartography`)
 
 ### Delta Orchid & Audio Tooling
-- [**`synthetic-conductor`**](https://github.com/delta-orchid/synthetic-conductor) — Agent-first generative music pipeline (created `jazz-lowfi`)
+- [**`synthetic-conductor`**](https://github.com/delta-orchid/synthetic-conductor) — Agent-first generative music pipeline (created `jazz-lofi`)
 - [**`time-circle`**](https://github.com/delta-orchid/time-circle) — Harmony, progression, and swing engine
 
 ---
@@ -224,4 +224,4 @@ for idx in top_k:
 ## 📄 License
 
 - **`comic-illustration-dataset`**, **`comparative-mythology`**, **`political-geography`**, and **`stellar-cartography`** are released under the [**Apache 2.0 License**](https://opensource.org/licenses/Apache-2.0).
-- **`jazz-lowfi`** is released under the [**MIT License**](https://opensource.org/licenses/MIT).
+- **`jazz-lofi`** is released under the [**MIT License**](https://opensource.org/licenses/MIT).
