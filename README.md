@@ -31,6 +31,8 @@ Every dataset in this collection was engineered to eliminate manual data-labelin
 | [**`itslenoid/political-geography`**](https://huggingface.co/datasets/itslenoid/political-geography) | **Knowledge Graph / RAG**<br>Political Geography | **7** continents, **195** countries, **1,622** cities (**2,866** tags) | **1,024-dim** `qwen3-embedding:0.6b` (`float32`), Parquet | [**`statesman`**](https://github.com/project-cinderblock/statesman)<br>*(Rails 8.1 + `pgvector`)* | [**`llm-goalie`**](https://github.com/project-kingmaker/llm-goalie)<br>*(Sweeps, Eval & RAG)* |
 | [**`itslenoid/stellar-cartography`**](https://huggingface.co/datasets/itslenoid/stellar-cartography) | **Knowledge Graph / RAG**<br>Astrophysics | **28** cosmic structures, **109** star systems, **877** celestial bodies | **1,024-dim** `qwen3-embedding:0.6b` (`float32`), Parquet | [**`astronomer`**](https://github.com/project-cinderblock/astronomer)<br>*(Rails 8.1 + `pgvector`)* | [**`llm-goalie`**](https://github.com/project-kingmaker/llm-goalie)<br>*(Sweeps, Eval & RAG)* |
 | [**`itslenoid/particle-physics`**](https://huggingface.co/datasets/itslenoid/particle-physics) | **Knowledge Graph / RAG**<br>Particle Physics | **9** particle groups, **151** subatomic particles, **1,238** quantum states | **1,024-dim** `qwen3-embedding:0.6b` (`float32`), Parquet | [**`physicist`**](https://github.com/project-cinderblock/physicist)<br>*(Rails 8.1 + `pgvector`)* | [**`llm-goalie`**](https://github.com/project-kingmaker/llm-goalie)<br>*(Sweeps, Eval & RAG)* |
+| [**`itslenoid/organismal-biology`**](https://huggingface.co/datasets/itslenoid/organismal-biology) | **Knowledge Graph / RAG**<br>Organismal Biology | **16** biomes, **623** species, **4,806** organisms | **1,024-dim** `qwen3-embedding:0.6b` (`float32`), Parquet | [**`biologist`**](https://github.com/project-cinderblock/biologist)<br>*(Rails 8.1 + `pgvector`)* | [**`llm-goalie`**](https://github.com/project-kingmaker/llm-goalie)<br>*(Sweeps, Eval & RAG)* |
+| [**`itslenoid/computational-chemistry`**](https://huggingface.co/datasets/itslenoid/computational-chemistry) | **Knowledge Graph / RAG**<br>Computational Chemistry | **61** chemical classes, **1,198** molecules, **8,794** functional groups | **1,024-dim** `qwen3-embedding:0.6b` (`float32`), Parquet | [**`chemist`**](https://github.com/project-cinderblock/chemist)<br>*(Rails 8.1 + `pgvector`)* | [**`llm-goalie`**](https://github.com/project-kingmaker/llm-goalie)<br>*(Sweeps, Eval & RAG)* |
 
 ---
 
@@ -53,6 +55,8 @@ flowchart LR
         STA["statesman<br/>(Rails 8.1 + pgvector + RubyLLM)"]
         AST["astronomer<br/>(Rails 8.1 + pgvector + RubyLLM)"]
         PHY["physicist<br/>(Rails 8.1 + pgvector + RubyLLM)"]
+        BIO["biologist<br/>(Rails 8.1 + pgvector + RubyLLM)"]
+        CHE["chemist<br/>(Rails 8.1 + pgvector + RubyLLM)"]
     end
 
     subgraph HF ["Hugging Face Hub (itslenoid/datasets)"]
@@ -62,6 +66,8 @@ flowchart LR
         DS_GEO["political-geography<br/>Parquet + 1024-dim Vectors"]
         DS_STAR["stellar-cartography<br/>Parquet + 1024-dim Vectors"]
         DS_PHYS["particle-physics<br/>Parquet + 1024-dim Vectors"]
+        DS_BIO["organismal-biology<br/>Parquet + 1024-dim Vectors"]
+        DS_CHE["computational-chemistry<br/>Parquet + 1024-dim Vectors"]
     end
 
     subgraph PK_TRAIN ["Project Kingmaker: Downstream Training & Eval"]
@@ -75,6 +81,8 @@ flowchart LR
     STA --> DS_GEO --> GOALIE
     AST --> DS_STAR --> GOALIE
     PHY --> DS_PHYS --> GOALIE
+    BIO --> DS_BIO --> GOALIE
+    CHE --> DS_CHE --> GOALIE
 ```
 
 ---
@@ -122,7 +130,7 @@ This dataset was generated end-to-end using [**`synthetic-conductor`**](https://
 
 ## 🌐 Hierarchical Semantic Benchmarks
 
-The four tabular/vector benchmarks under `itslenoid/datasets` share a unified **3-tier hierarchical taxonomy** and **1,024-dimensional dense semantic embeddings** (`qwen3-embedding:0.6b`, `float32`), stored in clean **Apache Parquet** format for instant loading via `datasets`, `pandas`, or `polars`.
+The six tabular/vector benchmarks under `itslenoid/datasets` share a unified **3-tier hierarchical taxonomy** and **1,024-dimensional dense semantic embeddings** (`qwen3-embedding:0.6b`, `float32`), stored in clean **Apache Parquet** format for instant loading via `datasets`, `pandas`, or `polars`.
 
 ### How They Were Created
 Each benchmark was synthesized and curated by its corresponding open-source computational laboratory in [**Project Cinderblock**](https://github.com/project-cinderblock):
@@ -150,6 +158,16 @@ Each benchmark was synthesized and curated by its corresponding open-source comp
    - **Taxonomy**: `Particle Groups (9)` → `Subatomic Particles (151)` → `Quantum States (1,238)`
    - **Configs**: `default`, `particle_groups`, `subatomic_particles`, `quantum_states`
    - **Use Cases**: High-energy phenomenology, Standard Model & quantum number taxonomy retrieval, scientific RAG.
+
+5. **[`itslenoid/organismal-biology`](https://huggingface.co/datasets/itslenoid/organismal-biology)** *(via [`project-cinderblock/biologist`](https://github.com/project-cinderblock/biologist))*
+   - **Taxonomy**: `Biomes (16)` → `Species (623)` → `Organisms (4,806)`
+   - **Configs**: `default`, `biomes`, `species`, `organisms`
+   - **Use Cases**: Ecological counterpart resolution, hierarchical taxonomic retrieval, niche & trait clustering, biological RAG.
+
+6. **[`itslenoid/computational-chemistry`](https://huggingface.co/datasets/itslenoid/computational-chemistry)** *(via [`project-cinderblock/chemist`](https://github.com/project-cinderblock/chemist))*
+   - **Taxonomy**: `Chemical Classes (61)` → `Molecules (1,198)` → `Functional Groups (8,794)`
+   - **Configs**: `default`, `chemical_classes`, `molecules`, `functional_groups`
+   - **Use Cases**: Functional group counterpart resolution, hierarchical chemical retrieval, cross-class reactivity & medicinal chemistry RAG.
 
 ### Connecting to Project Kingmaker LLM Workflows
 These structured benchmarks pair naturally with [**`project-kingmaker/llm-goalie`**](https://github.com/project-kingmaker/llm-goalie) for local Apple Silicon LLM engineering—serving as held-out evaluation corpora, RAG retrieval indices, or source material for synthetic instruction-tuning and LoRA/DoRA hyperparameter sweeps (alongside domain fine-tuning projects like [**`project-kingmaker/llama3.2-3b-ninjutsu`**](https://github.com/project-kingmaker/llama3.2-3b-ninjutsu)).
@@ -224,6 +242,8 @@ for idx in top_k:
 - [**`statesman`**](https://github.com/project-cinderblock/statesman) — Political geography & urban economics laboratory (generated `political-geography`)
 - [**`astronomer`**](https://github.com/project-cinderblock/astronomer) — Astrophysics & stellar cartography laboratory (generated `stellar-cartography`)
 - [**`physicist`**](https://github.com/project-cinderblock/physicist) — Particle physics & quantum states laboratory (generated `particle-physics`)
+- [**`biologist`**](https://github.com/project-cinderblock/biologist) — Organismal biology & ecology laboratory (generated `organismal-biology`)
+- [**`chemist`**](https://github.com/project-cinderblock/chemist) — Computational chemistry & organic synthesis laboratory (generated `computational-chemistry`)
 
 ### Delta Orchid & Audio Tooling
 - [**`synthetic-conductor`**](https://github.com/delta-orchid/synthetic-conductor) — Agent-first generative music pipeline (created `jazz-lofi`)
@@ -233,5 +253,5 @@ for idx in top_k:
 
 ## 📄 License
 
-- **`comic-illustration-dataset`**, **`comparative-mythology`**, **`political-geography`**, **`stellar-cartography`**, and **`particle-physics`** are released under the [**Apache 2.0 License**](https://opensource.org/licenses/Apache-2.0).
+- **`comic-illustration-dataset`**, **`comparative-mythology`**, **`political-geography`**, **`stellar-cartography`**, **`particle-physics`**, **`organismal-biology`**, and **`computational-chemistry`** are released under the [**Apache 2.0 License**](https://opensource.org/licenses/Apache-2.0).
 - **`jazz-lofi`** is released under the [**MIT License**](https://opensource.org/licenses/MIT).
